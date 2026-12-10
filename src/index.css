@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #060608;
+  --color-charcoal: #0d0e12;
+  --color-graphite: #15171d;
+  --color-crimson: #dc1f26;
+  --color-crimson-bright: #ef2b33;
+  --color-champagne: #d4af37;
+  --color-silver: #c8cdd5;
+}
+
+@layer base {
+  html {
+    background-color: #060608;
+    color: #f5f5f7;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #060608;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Luxury Metallic & Glass Surfaces */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 24, 30, 0.82) 0%,
+    rgba(12, 13, 17, 0.92) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.metallic-text {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e2e5eb 46%,
+    #9ea5b2 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-metallic-text {
+  background: linear-gradient(
+    120deg,
+    #f6e29c 0%,
+    #d4af37 45%,
+    #9f7c1f 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hairline-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 20%,
+    rgba(220, 31, 38, 0.45) 50%,
+    rgba(255, 255, 255, 0.12) 80%,
+    transparent 100%
+  );
+}
+
+/* Cinematic light streak animation for intro & metallic reflections */
+@keyframes lightSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.animate-light-sweep {
+  animation: lightSweep 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 14s ease-in-out infinite;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 36s linear infinite;
+}
+
+/* Subtle film grain overlay */
+.cinema-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 45%,
+    rgba(4, 4, 6, 0.78) 100%
+  );
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 2px solid #dc1f26;
+  outline-offset: 2px;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-light-sweep,
+  .animate-ken-burns,
+  .animate-marquee {
+    animation: none !important;
+  }
+}
